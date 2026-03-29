@@ -1,0 +1,28 @@
+{
+  "git_remote_url": "",
+  "branch": "main",
+  "commit_message_template": "[{agent}] {action} — {timestamp}",
+  "push_interval_seconds": 120,
+  "sync_on_write": true,
+  "pull_on_start": true,
+  "push_on_shutdown": true,
+  "conflict_strategy": "pull-rebase",
+  "retry_on_conflict": true,
+  "max_retries": 3,
+  "retry_delay_seconds": 5,
+  "exclude_patterns": [
+    "*.session",
+    "config/tokens/*",
+    "bank_*.json",
+    "stripe_keys.json",
+    ".env",
+    "__pycache__/*",
+    "*.pyc",
+    "logs/*"
+  ],
+  "vault_path": "vault",
+  "auto_init": false,
+  "ssh_key_path": "",
+  "commit_author_name": "Digital FTE Platinum",
+  "commit_author_email": "platinum-agent@digitalfte.local"
+}

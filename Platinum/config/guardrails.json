@@ -1,0 +1,61 @@
+{
+  "version": "platinum-1.0",
+  "base_checks": {
+    "confidence_threshold": 0.85,
+    "known_sender_required": false,
+    "content_blocklist": ["password", "secret", "api_key", "token", "ssn", "credit_card"],
+    "escalation_triggers": ["urgent", "legal", "lawsuit", "threat", "complaint", "refund_large"],
+    "financial_limit_usd": 500,
+    "priority_auto_approve": ["P1", "P2"]
+  },
+  "platinum_checks": {
+    "financial_action_requires_local": true,
+    "whatsapp_requires_local": true,
+    "secret_scan_enabled": true,
+    "secret_patterns": ["password\\s*[:=]", "api[_-]?key\\s*[:=]", "secret\\s*[:=]", "token\\s*[:=]", "sk[-_]", "pk[-_]"],
+    "rate_limits": {
+      "email_send_per_hour": 20,
+      "email_send_per_day": 100,
+      "social_post_per_hour": 5,
+      "social_post_per_day": 20,
+      "whatsapp_per_hour": 10,
+      "whatsapp_per_day": 50,
+      "payment_per_hour": 5,
+      "payment_per_day": 20
+    }
+  },
+  "payment_thresholds": {
+    "odoo_auto_approve_max": 500,
+    "stripe_auto_approve_max": 200,
+    "require_dual_approval_above": 2000,
+    "block_above": 10000
+  },
+  "routing_rules": {
+    "cloud_tasks": ["email_triage", "draft_reply", "draft_social", "research", "planning", "reporting", "briefing", "audit"],
+    "local_tasks": ["approve", "send_whatsapp", "process_payment", "execute_send", "crm_update_sensitive"],
+    "always_local": ["payments", "whatsapp", "stripe_charge", "odoo_invoice_send"],
+    "never_cloud": ["payments", "whatsapp_session", "stripe_secret", "bank_transfer"]
+  },
+  "autonomous_actions": {
+    "email_triage": true,
+    "draft_reply": true,
+    "draft_social": true,
+    "research": true,
+    "planning": true,
+    "send_email": false,
+    "send_whatsapp": false,
+    "post_social": false,
+    "process_payment": false,
+    "create_invoice": false
+  },
+  "social_guardrails": {
+    "auto_post_enabled": false,
+    "require_approval": true,
+    "max_post_length": {
+      "twitter": 280,
+      "linkedin": 3000,
+      "facebook": 2000,
+      "instagram": 2200
+    }
+  }
+}

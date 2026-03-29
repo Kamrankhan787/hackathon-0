@@ -1,0 +1,24 @@
+# Digital FTE — Silver Tier Python Dependencies
+# Install with: pip install -r requirements.txt
+
+# Anthropic Claude API
+anthropic>=0.40.0
+
+# Google Gmail API
+google-auth>=2.0.0
+google-auth-oauthlib>=1.0.0
+google-auth-httplib2>=0.2.0
+google-api-python-client>=2.0.0
+
+# WhatsApp (Twilio)
+flask>=3.0.0
+twilio>=9.0.0
+
+# LinkedIn (browser automation)
+playwright>=1.40.0
+
+# Filesystem watching
+watchdog>=4.0.0
+
+# Environment variables
+python-dotenv>=1.0.0

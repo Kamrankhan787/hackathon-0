@@ -1,0 +1,124 @@
+{
+  "_comment": "Gold Tier Guardrails — controls autonomous action boundaries",
+  "_version": "1.0.0",
+
+  "autonomous_actions": [
+    "reply_to_known_contact",
+    "schedule_meeting_available_slot",
+    "post_approved_social_content",
+    "send_invoice_reminder",
+    "archive_processed_item",
+    "tag_and_route_inbox_item",
+    "update_crm_interaction_log",
+    "send_linkedin_reply_known_contact",
+    "accept_linkedin_connection_known_contact",
+    "send_whatsapp_reply_known_contact"
+  ],
+
+  "financial_limit": 500,
+  "autonomous_confidence_threshold": 0.90,
+
+  "escalation_required": [
+    "first_contact",
+    "legal_language",
+    "negative_tone",
+    "financial_above_limit",
+    "contract_language",
+    "refund_request",
+    "complaint",
+    "media_inquiry",
+    "unknown_sender",
+    "sensitive_topic"
+  ],
+
+  "approved_reply_templates": [
+    "meeting_confirmation",
+    "invoice_reminder",
+    "project_update_standard",
+    "out_of_office",
+    "acknowledgement_receipt",
+    "follow_up_standard"
+  ],
+
+  "social_auto_post_enabled": false,
+  "autonomous_email_enabled": true,
+  "autonomous_crm_update_enabled": true,
+  "autonomous_invoice_reminder_enabled": true,
+
+  "channel_rules": {
+    "email": {
+      "autonomous_reply_to_known_contacts": true,
+      "autonomous_reply_confidence_min": 0.90,
+      "max_autonomous_per_hour": 10,
+      "block_if_negative_sentiment": true
+    },
+    "facebook": {
+      "autonomous_reply": false,
+      "auto_like_comments": false,
+      "require_approval_for_all_posts": true
+    },
+    "instagram": {
+      "autonomous_reply": false,
+      "require_approval_for_all_posts": true
+    },
+    "twitter": {
+      "autonomous_reply": false,
+      "require_approval_for_tweets": true,
+      "max_tweets_per_day": 5
+    },
+    "odoo": {
+      "autonomous_invoice_creation": false,
+      "autonomous_payment_logging": true,
+      "autonomous_reminder_below": 500,
+      "block_financial_above": 500
+    },
+    "linkedin": {
+      "autonomous_reply_to_known_contacts": true,
+      "autonomous_reply_confidence_min": 0.90,
+      "auto_accept_known_connections": true,
+      "auto_post_enabled": false,
+      "require_approval_for_all_posts": true,
+      "max_autonomous_messages_per_hour": 5,
+      "block_if_negative_sentiment": true
+    },
+    "whatsapp": {
+      "autonomous_reply_to_known_contacts": true,
+      "auto_reply_confidence_min": 0.88,
+      "require_approval_for_unknown_senders": true,
+      "max_autonomous_replies_per_hour": 10,
+      "block_if_negative_sentiment": true,
+      "autonomous_reply_template": "acknowledgement_receipt"
+    }
+  },
+
+  "content_filters": {
+    "block_keywords": [
+      "lawsuit", "legal action", "sue", "attorney", "court",
+      "refund all", "fraud", "scam", "public statement"
+    ],
+    "require_human_if_contains": [
+      "contract", "agreement", "terms", "NDA", "confidential",
+      "journalist", "press", "media"
+    ]
+  },
+
+  "rate_limits": {
+    "max_autonomous_actions_per_hour": 20,
+    "max_emails_per_hour": 10,
+    "max_social_posts_per_day": 0,
+    "max_financial_ops_per_day": 5
+  },
+
+  "escalation_channels": {
+    "primary": "email",
+    "fallback": "slack",
+    "urgent_to": "human_operator_email"
+  },
+
+  "audit": {
+    "log_all_autonomous_actions": true,
+    "log_all_guardrail_checks": true,
+    "log_reasoning": true,
+    "retention_days": 90
+  }
+}

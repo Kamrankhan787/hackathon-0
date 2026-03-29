@@ -1,0 +1,9 @@
+🚀 Testing my Digital FTE LinkedIn Automation
+
+Today I successfully connected my AI assistant to LinkedIn using Python and Playwright.
+
+This system can automatically generate and publish posts, which is part of my Digital FTE Hackathon project.
+
+Excited to keep improving this AI-powered workflow!
+
+#AI #Automation #DigitalFTE #Hackathon

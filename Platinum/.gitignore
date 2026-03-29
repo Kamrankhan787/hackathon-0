@@ -1,0 +1,49 @@
+# Environment and secrets
+.env
+.env.*
+config/tokens/
+stripe_keys.json
+bank_*.json
+*.pem
+*.key
+
+# WhatsApp sessions (local only)
+*.session
+whatsapp_session/
+.wwebjs_auth/
+.wwebjs_cache/
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+*.egg-info/
+dist/
+build/
+*.egg
+.venv/
+venv/
+env/
+
+# Logs (keep vault logs, exclude script logs)
+logs/
+*.log
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Deduplication state (local, don't sync)
+.seen_*.json
+
+# Vault operational files (synced via Git, not these)
+vault/*.lock

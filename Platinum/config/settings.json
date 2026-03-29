@@ -1,0 +1,128 @@
+{
+  "tier": "platinum",
+  "agent_mode": "dual",
+  "vault_path": "vault",
+  "vault_folders": {
+    "inbox": {
+      "email": "vault/Inbox/email",
+      "social": "vault/Inbox/social",
+      "finance": "vault/Inbox/finance",
+      "whatsapp": "vault/Inbox/whatsapp"
+    },
+    "needs_action": {
+      "email": "vault/Needs_Action/email",
+      "social": "vault/Needs_Action/social",
+      "finance": "vault/Needs_Action/finance",
+      "crm": "vault/Needs_Action/crm",
+      "calendar": "vault/Needs_Action/calendar",
+      "project": "vault/Needs_Action/project"
+    },
+    "plans": {
+      "email": "vault/Plans/email",
+      "social": "vault/Plans/social",
+      "finance": "vault/Plans/finance",
+      "project": "vault/Plans/project"
+    },
+    "pending_approval": {
+      "email": "vault/Pending_Approval/email",
+      "social": "vault/Pending_Approval/social",
+      "finance": "vault/Pending_Approval/finance",
+      "payments": "vault/Pending_Approval/payments",
+      "whatsapp": "vault/Pending_Approval/whatsapp"
+    },
+    "in_progress": {
+      "cloud": "vault/In_Progress/cloud",
+      "local": "vault/In_Progress/local"
+    },
+    "updates": "vault/Updates",
+    "done": "vault/Done",
+    "archive": "vault/Archive",
+    "memory": "vault/Memory",
+    "ceo_briefings": "vault/CEO_Briefings",
+    "business_audit": "vault/Business_Audit",
+    "reports": "vault/Reports",
+    "social_queue": "vault/Social_Queue",
+    "crm": "vault/CRM",
+    "calendar_queue": "vault/Calendar_Queue",
+    "finance_queue": "vault/Finance_Queue"
+  },
+  "audit_log": "vault/audit_log.md",
+  "orchestrator_log": "vault/orchestrator_log.md",
+  "dashboard": "vault/Dashboard.md",
+  "cloud_status": "vault/Updates/cloud_status.md",
+  "health_status": "vault/Updates/health_status.md",
+  "sync_log": "vault/Updates/sync_log.md",
+  "channels": {
+    "email": {
+      "enabled": true,
+      "provider": "gmail",
+      "poll_interval": 60
+    },
+    "linkedin": {
+      "enabled": true,
+      "poll_interval": 300
+    },
+    "facebook": {
+      "enabled": true,
+      "poll_interval": 120
+    },
+    "instagram": {
+      "enabled": true,
+      "poll_interval": 120
+    },
+    "twitter": {
+      "enabled": true,
+      "poll_interval": 120
+    },
+    "whatsapp": {
+      "enabled": true,
+      "local_only": true
+    },
+    "odoo": {
+      "enabled": true,
+      "poll_interval": 300
+    },
+    "stripe": {
+      "enabled": true,
+      "local_only": true
+    }
+  },
+  "agents": {
+    "cloud": {
+      "loop_interval": 90,
+      "tasks": ["email_triage", "draft_reply", "draft_social", "research", "planning", "reporting"],
+      "write_dashboard": false,
+      "write_cloud_status": true
+    },
+    "local": {
+      "loop_interval": 30,
+      "tasks": ["approve", "send_whatsapp", "process_payment", "execute_send", "crm_update"],
+      "write_dashboard": true,
+      "write_cloud_status": false
+    }
+  },
+  "financial_limits": {
+    "odoo_autonomous_max": 500,
+    "stripe_autonomous_max": 200,
+    "require_human_above": 500,
+    "currency": "USD"
+  },
+  "social_auto_post_enabled": false,
+  "health_check": {
+    "warning_threshold_minutes": 10,
+    "critical_threshold_minutes": 30,
+    "watchers": ["gmail_watcher", "social_watcher", "whatsapp_watcher", "filesystem_watcher", "approval_workflow", "cloud_agent", "local_agent"]
+  },
+  "sync": {
+    "config_file": "config/sync.json"
+  },
+  "mcp_servers": {
+    "email": "mcp_servers/email_server.py",
+    "linkedin": "mcp_servers/linkedin_server.py",
+    "whatsapp": "mcp_servers/whatsapp_server.py",
+    "social": "mcp_servers/social_server.py",
+    "odoo": "mcp_servers/odoo_server.py",
+    "crm": "mcp_servers/crm_server.py",
+    "stripe": "mcp_servers/stripe_server.py"
+  }
+}

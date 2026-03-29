@@ -1,0 +1,53 @@
+# Gold Tier Digital FTE — Dependencies
+# Extends Silver tier requirements
+
+# ── Core AI ──────────────────────────────────────────────────────────────────
+anthropic>=0.40.0
+
+# ── MCP Protocol ─────────────────────────────────────────────────────────────
+mcp>=1.0.0
+
+# ── Environment ──────────────────────────────────────────────────────────────
+python-dotenv>=1.0.0
+
+# ── Google APIs (Gmail, Auth) ─────────────────────────────────────────────────
+google-auth>=2.20.0
+google-auth-oauthlib>=1.0.0
+google-auth-httplib2>=0.1.0
+google-api-python-client>=2.90.0
+
+# ── WhatsApp / Twilio ─────────────────────────────────────────────────────────
+twilio>=8.0.0
+
+# ── LinkedIn (Playwright-based) ───────────────────────────────────────────────
+playwright>=1.40.0
+
+# ── Flask (WhatsApp webhook) ──────────────────────────────────────────────────
+flask>=3.0.0
+
+# ── Filesystem watcher ────────────────────────────────────────────────────────
+watchdog>=3.0.0
+
+# ── Twitter / X API v2 ────────────────────────────────────────────────────────
+tweepy>=4.14.0
+
+# ── Facebook / Instagram (Meta Graph API) ────────────────────────────────────
+# Uses requests directly — no SDK dependency needed
+requests>=2.31.0
+
+# ── Odoo XMLRPC ───────────────────────────────────────────────────────────────
+# xmlrpc.client is part of Python stdlib — no extra package needed
+
+# ── Data utilities ────────────────────────────────────────────────────────────
+python-dateutil>=2.8.0
+
+# ── Optional: rich terminal output for scheduler ─────────────────────────────
+# rich>=13.0.0
+
+# ── Install notes ─────────────────────────────────────────────────────────────
+# pip install -r requirements.txt
+# playwright install chromium
+#
+# For Odoo: ensure Odoo CE is running at http://localhost:8069
+# For Meta APIs: set FACEBOOK_PAGE_ACCESS_TOKEN in .env
+# For Twitter: set TWITTER_BEARER_TOKEN + OAuth 1.0a keys in .env

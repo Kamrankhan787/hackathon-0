@@ -1,0 +1,144 @@
+{
+  "tier": "silver",
+  "version": "1.0.0",
+
+  "vault": {
+    "path": "./vault",
+    "inbox": "./vault/Inbox",
+    "needs_action": "./vault/Needs_Action",
+    "drafts": "./vault/Drafts",
+    "pending_approval": "./vault/Pending_Approval",
+    "done": "./vault/Done",
+    "archive": "./vault/Archive",
+    "reports": "./vault/Reports",
+    "active_projects": "./vault/Active_Projects",
+    "calendar_queue": "./vault/Calendar_Queue",
+    "finance_queue": "./vault/Finance_Queue",
+    "memory": "./vault/Memory",
+    "templates": "./vault/Templates",
+    "audit_log": "./vault/audit_log.md",
+    "memory_vault": "./vault/Memory/memory_vault.md",
+    "dashboard": "./vault/Dashboard.md"
+  },
+
+  "channels": {
+    "gmail": {
+      "enabled": true,
+      "poll_interval_seconds": 300,
+      "max_results_per_poll": 20
+    },
+    "whatsapp": {
+      "enabled": true,
+      "webhook_port": 5000,
+      "mode": "twilio"
+    },
+    "linkedin": {
+      "enabled": true,
+      "poll_interval_seconds": 1800,
+      "monitor": ["notifications", "messages", "connection_requests"],
+      "auto_post_enabled": true,
+      "auto_post_interval_seconds": 60
+    },
+    "filesystem": {
+      "enabled": true,
+      "poll_interval_seconds": 60
+    },
+    "slack": {
+      "enabled": false,
+      "poll_interval_seconds": 120
+    },
+    "odoo": {
+      "enabled": true,
+      "poll_interval_seconds": 600,
+      "monitor": ["invoices", "overdue", "payments"]
+    }
+  },
+
+  "odoo": {
+    "url": "http://localhost:8069",
+    "db": "odoo",
+    "user": "admin",
+    "overdue_threshold_days": 30
+  },
+
+  "triage": {
+    "auto_triage_enabled": true,
+    "confidence_threshold": 0.80,
+    "urgent_keywords": ["URGENT", "ASAP", "deadline", "overdue", "critical", "emergency", "EOD", "COB"],
+    "finance_keywords": ["invoice", "payment", "expense", "bill", "receipt", "budget", "cost", "quote"],
+    "calendar_keywords": ["meeting", "call", "schedule", "availability", "calendar", "invite", "zoom", "standup"],
+    "spam_domains": [],
+    "auto_archive_newsletters": true
+  },
+
+  "approval": {
+    "required_for": {
+      "response_sending": true,
+      "linkedin_posting": false,
+      "file_deletion": true,
+      "external_api_calls": true,
+      "whatsapp_sending": true
+    },
+    "approval_timeout_hours": 24,
+    "rejection_moves_to": "needs_action"
+  },
+
+  "drafting": {
+    "enabled": true,
+    "triggers": ["URGENT", "HIGH"],
+    "max_words": 150,
+    "save_to_drafts": true,
+    "require_approval": true
+  },
+
+  "planning": {
+    "enabled": true,
+    "complexity_threshold": 3,
+    "plan_file_prefix": "Plan_",
+    "model": "claude-sonnet-4-6"
+  },
+
+  "reporting": {
+    "weekly_enabled": true,
+    "weekly_day": 0,
+    "weekly_hour": 7,
+    "daily_enabled": true,
+    "daily_hour": 8,
+    "metrics_tracked": [
+      "items_received",
+      "items_auto_triaged",
+      "triage_accuracy",
+      "drafts_created",
+      "drafts_approved",
+      "response_time_avg"
+    ]
+  },
+
+  "scheduler": {
+    "retry_max_attempts": 5,
+    "retry_base_delay_seconds": 60,
+    "retry_backoff_multiplier": 2.0,
+    "health_check_interval_seconds": 300
+  },
+
+  "memory": {
+    "auto_update_on_session_end": true,
+    "auto_update_on_override": true,
+    "max_vip_senders": 50,
+    "max_triage_rules": 100
+  },
+
+  "logging": {
+    "level": "INFO",
+    "log_file": "./logs/digital_fte.log",
+    "max_bytes": 10485760,
+    "backup_count": 5
+  },
+
+  "notifications": {
+    "enabled": true,
+    "urgent_items": true,
+    "pending_approval": true,
+    "system_errors": true
+  }
+}
